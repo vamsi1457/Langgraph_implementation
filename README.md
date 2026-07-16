@@ -106,6 +106,11 @@ To bring this implementation completely up to production-grade standards, notice
 * **`MessageGraph` Deprecation:** `MessageGraph` is scheduled for removal in future major versions of LangGraph. It is highly recommended to migrate to the standard `StateGraph` configuration utilizing a structured `TypedDict` state with an annotated `messages` list key.
 * **Tavily Package Import:** Switch your import path from `langchain_community.tools` to the standalone `from langchain_tavily import TavilySearchResults` package to eliminate legacy wrapper deprecation warnings.
 
+
+
+
+* ## Langgraph_implemetation_part_2.ipynb below topics code found in this file
+
 * # Agentic AI - LangGraph (StateGraph & MessageGraph)
 
 This repository contains my hands-on implementation of advanced LangGraph concepts as part of my Agentic AI learning journey.
