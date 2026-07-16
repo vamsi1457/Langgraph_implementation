@@ -105,3 +105,71 @@ To bring this implementation completely up to production-grade standards, notice
 
 * **`MessageGraph` Deprecation:** `MessageGraph` is scheduled for removal in future major versions of LangGraph. It is highly recommended to migrate to the standard `StateGraph` configuration utilizing a structured `TypedDict` state with an annotated `messages` list key.
 * **Tavily Package Import:** Switch your import path from `langchain_community.tools` to the standalone `from langchain_tavily import TavilySearchResults` package to eliminate legacy wrapper deprecation warnings.
+
+* # Agentic AI - LangGraph (StateGraph & MessageGraph)
+
+This repository contains my hands-on implementation of advanced LangGraph concepts as part of my Agentic AI learning journey.
+
+## Topics Covered
+
+### MessageGraph
+- Understanding MessageGraph
+- Building a Writer-Reviewer workflow
+- Passing messages between nodes
+- Conditional execution
+- Graph compilation and execution
+
+### StateGraph
+- Understanding StateGraph
+- Creating custom state using TypedDict
+- Optional state variables using `NotRequired`
+- Single-node iteration
+- Conditional routing with Router functions
+- Multi-node workflows
+- Writer → Reviewer → Writer loop
+- Ending graph execution using `END`
+
+## Projects Implemented
+
+### 1. Writer-Reviewer Workflow (MessageGraph)
+- Writer generates a letter.
+- Reviewer reviews the letter.
+- Letter is improved through multiple iterations.
+
+### 2. Counter Application (StateGraph)
+- Demonstrates iterative execution.
+- Uses conditional routing until a target count is reached.
+
+### 3. Writer-Reviewer Workflow (StateGraph)
+- Writer creates an invitation letter.
+- Reviewer suggests improvements.
+- Writer updates the letter using the feedback.
+- Graph terminates when the reviewer approves the output.
+
+## Concepts Learned
+
+- StateGraph
+- MessageGraph
+- START & END Nodes
+- Conditional Edges
+- Router Functions
+- TypedDict State Management
+- Multi-node Agent Workflows
+- LLM Chaining
+- Prompt Engineering
+- Agentic Workflow Design
+
+## Tech Stack
+
+- Python
+- LangGraph
+- LangChain
+- Google Gemini
+- Ollama
+- Jupyter Notebook
+
+## Learning Outcome
+
+This module helped me understand how to design iterative AI workflows, manage application state, and build agent-based systems where multiple AI nodes collaborate to improve outputs.
+
+More Agentic AI implementations coming soon!
