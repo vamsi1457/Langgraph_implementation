@@ -180,6 +180,7 @@ This module helped me understand how to design iterative AI workflows, manage ap
 More Agentic AI implementations coming soon!
 
 
+
 # Agentic AI & LangGraph Workflows
 
 This repository contains a step-by-step exploration of building conversational AI systems, stateful memory implementations, and multi-agent systems using **LangChain**, **LangGraph**, **Google Gemini**, **Ollama**, and **Tavily Search API**.
@@ -265,6 +266,7 @@ This notebook demonstrates:
 
 ### 1. Prerequisites
 Ensure you have Python installed, along with **Ollama** running locally with the `llama3.2:1b` model pulled:
-
+langgraph_multiagent.ipynb file consists of these concepts implemetations
 ```bash
 ollama run llama3.2:1b
+
