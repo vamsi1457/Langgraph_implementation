@@ -224,31 +224,87 @@ This notebook demonstrates:
 ## Architecture & Workflow
 
 ### Multi-Agent Career Assistant Pipeline
+## Workflow
 
-[User Resume Text]
-│
-▼
-┌───────────────┐
-│ Profile Node  │ ──► Parses raw resume into structured JSON/markdown profile.
-└───────┬───────┘
-│
-▼
-┌───────────────┐
-│ Search Node   │ ──► Dynamically crafts a concise query & queries Tavily for live jobs.
-└───────┬───────┘
-│
-▼
-┌───────────────┐
-│ Matcher Node  │ ──► Compares candidate profile against live search results & ranks top 3 jobs.
-└───────┬───────┘
-│
-▼
-┌───────────────┐
-│ Cover Letter  │ ──► Generates targeted cover letters tailored to the candidate profile.
-└───────┬───────┘
-│
-▼
-[End State]
+```text
+                    +----------------------+
+                    |   User Resume Text   |
+                    +----------+-----------+
+                               |
+                               v
+                    +----------------------+
+                    |    Profile Node      |
+                    +----------------------+
+                    | Parses the raw resume|
+                    | into a structured    |
+                    | candidate profile    |
+                    | (JSON/Markdown).     |
+                    +----------+-----------+
+                               |
+                               v
+                    +----------------------+
+                    |     Search Node      |
+                    +----------------------+
+                    | Creates an optimized |
+                    | job search query and |
+                    | fetches live jobs    |
+                    | using Tavily Search. |
+                    +----------+-----------+
+                               |
+                               v
+                    +----------------------+
+                    |     Matcher Node     |
+                    +----------------------+
+                    | Compares candidate   |
+                    | skills with live job |
+                    | listings and ranks   |
+                    | the Top 3 matches.   |
+                    +----------+-----------+
+                               |
+                               v
+                    +----------------------+
+                    |   Cover Letter Node  |
+                    +----------------------+
+                    | Generates tailored   |
+                    | cover letters for    |
+                    | the selected jobs.   |
+                    +----------+-----------+
+                               |
+                               v
+                    +----------------------+
+                    |      End State       |
+                    +----------------------+
+```
+
+### Workflow Overview
+
+1. **Profile Node**
+   - Accepts the user's resume.
+   - Extracts structured information such as:
+     - Skills
+     - Experience
+     - Education
+     - Projects
+     - Preferred Roles
+   - Produces a structured candidate profile.
+
+2. **Search Node**
+   - Generates a concise search query from the candidate profile.
+   - Uses **Tavily Search API** to retrieve relevant live job postings.
+
+3. **Matcher Node**
+   - Compares the candidate profile against retrieved job listings.
+   - Scores each job based on skill and role similarity.
+   - Returns the **Top 3 best-matching jobs**.
+
+4. **Cover Letter Node**
+   - Creates personalized cover letters for the selected job opportunities.
+   - Tailors the content according to both the candidate profile and the job description.
+
+5. **End State**
+   - Structured Candidate Profile
+   - Top 3 Ranked Job Matches
+   - Personalized Cover Letters
 
 ## Tech Stack
 
