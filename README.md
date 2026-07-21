@@ -178,3 +178,93 @@ This repository contains my hands-on implementation of advanced LangGraph concep
 This module helped me understand how to design iterative AI workflows, manage application state, and build agent-based systems where multiple AI nodes collaborate to improve outputs.
 
 More Agentic AI implementations coming soon!
+
+
+# Agentic AI & LangGraph Workflows
+
+This repository contains a step-by-step exploration of building conversational AI systems, stateful memory implementations, and multi-agent systems using **LangChain**, **LangGraph**, **Google Gemini**, **Ollama**, and **Tavily Search API**.
+
+The project transitions from basic model initialization to advanced state management and culminates in an automated **Multi-Agent Career Assistant Workflow**.
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Key Features](#key-features)
+- [Architecture & Workflow](#architecture--workflow)
+- [Tech Stack](#tech-stack)
+- [Prerequisites & Setup](#prerequisites--setup)
+- [Notebook Breakdown](#notebook-breakdown)
+- [Usage Examples](#usage-examples)
+
+---
+
+## Overview
+
+Modern LLM applications require state management (memory across turns) and specialized agents that collaborate to solve complex, multi-step tasks. 
+
+This notebook demonstrates:
+1. **Model Setup**: Initializing Gemini (`gemini-2.5-flash-lite`) and local Ollama (`llama3.2:1b`).
+2. **Stateful Memory**: Leveraging LangGraph's `MemorySaver` and `checkpointer` mechanisms to give chatbots persistent conversation memory across distinct interactions.
+3. **Multi-Agent Systems**: Constructing an automated 4-stage career optimization workflow where agents parse candidate resumes, search real-time web job listings, match top recommendations, and draft personalized cover letters.
+
+---
+
+## Key Features
+
+- **Hybrid LLM Setup**: Uses both cloud-based LLMs (Google Gemini) and local open-source LLMs (Ollama Llama 3.2).
+- **LangGraph State Management**: Uses graph-based execution to manage chat histories cleanly using `add_messages` reducers and dynamic thread configurations.
+- **Agentic Tool Integration**: Binds external web search functionality via the **Tavily API** to fetch real-time market data.
+- **Multi-Agent Pipeline**: End-to-end task decomposition via node-based graphs (`MessageGraph` / `StateGraph`).
+
+---
+
+## Architecture & Workflow
+
+### Multi-Agent Career Assistant Pipeline
+
+[User Resume Text]
+│
+▼
+┌───────────────┐
+│ Profile Node  │ ──► Parses raw resume into structured JSON/markdown profile.
+└───────┬───────┘
+│
+▼
+┌───────────────┐
+│ Search Node   │ ──► Dynamically crafts a concise query & queries Tavily for live jobs.
+└───────┬───────┘
+│
+▼
+┌───────────────┐
+│ Matcher Node  │ ──► Compares candidate profile against live search results & ranks top 3 jobs.
+└───────┬───────┘
+│
+▼
+┌───────────────┐
+│ Cover Letter  │ ──► Generates targeted cover letters tailored to the candidate profile.
+└───────┬───────┘
+│
+▼
+[End State]
+
+## Tech Stack
+
+* **Language**: Python 3.13+
+* **Frameworks**: LangChain, LangGraph (`StateGraph`, `MessageGraph`)
+* **LLMs**:
+  * Google Gemini (`gemini-2.5-flash-lite` via `google_genai`)
+  * Ollama (`llama3.2:1b`)
+* **Search Engine**: Tavily API (`tavily-python`)
+* **Environment Management**: `python-dotenv`
+
+---
+
+## Prerequisites & Setup
+
+### 1. Prerequisites
+Ensure you have Python installed, along with **Ollama** running locally with the `llama3.2:1b` model pulled:
+
+```bash
+ollama run llama3.2:1b
